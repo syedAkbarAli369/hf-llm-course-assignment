@@ -2,6 +2,7 @@
 
 Chapter 1: Introduction to Natural Language Processing and Transformers
 
+
 1. Understanding NLP and LLMs
 Since computers cannot inherently understand human language, Natural Language Processing (NLP) serves as the bridge that allows machines to comprehend and process human text. Large Language Models (LLMs) are advanced transformer-based models trained on vast amounts of text and data. Unlike traditional models that are designed for a single, specific task, a single LLM is versatile and can handle multiple jobs—such as translation, summarization, and question-answering.
 

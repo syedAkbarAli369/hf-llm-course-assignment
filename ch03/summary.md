@@ -1,14 +1,22 @@
 
 
+Chapter 3: Fine-Tuning Models with the Trainer API
 
-Prepare the data. You load a dataset (the chapter uses a sentence-pair dataset called MRPC), run every sentence through the tokenizer, and use a data collator to pad each batch so all sentences in it have the same length. 
 
-Set the rules. TrainingArguments holds the settings. The only thing you must give it is a folder to save the model and checkpoints, and everything else has working defaults. 
+1. Preparing the Data
+The first step is loading a dataset—in this chapter, we use the MRPC dataset, which consists of sentence pairs. Every sentence is passed through the tokenizer. To ensure efficiency, we use a data collator, which dynamically pads each batch as it is fed to the model. This ensures that all sentences within a specific batch have the same length, rather than padding the entire dataset to the length of the longest sentence.
 
-Load the model. You add a fresh classification head on top of the pretrained BERT body. You'll see a warning for this, and it's normal: the original head was thrown away because BERT wasn't pretrained for classifying sentence pairs. 
+2. Configuring Training Arguments
+The TrainingArguments class holds all the hyperparameter settings for training. The only strictly required argument is an output directory to save the model and its checkpoints. Fortunately, everything else comes with sensible, working defaults, meaning you can start training with minimal configuration.
 
-Train with the Trainer. You hand the Trainer the model, the data, the tokenizer and the settings, then call trainer.train().
+3. Loading the Model and Classification Head
+We load the pretrained BERT body and attach a fresh classification head on top of it. During this step, the system will output a warning—this is completely normal. It happens because the original, pretrained head was intentionally thrown away and replaced. BERT was not originally pretrained for classifying sentence pairs, so the new head must be trained from scratch for our specific task.
 
-Measure it. By default it only reports loss, which isn't very meaningful. You need to set an evaluation strategy and give it a compute_metrics function, which then reports accuracy and F1. 
+4. Training with the Trainer
+The Trainer API simplifies the training loop significantly. You simply hand the Trainer the model, the processed dataset, the tokenizer, and the TrainingArguments, and then call trainer.train().
 
-The chapter then repeats the whole thing with a hand-written PyTorch training loop, and covers extra tricks like mixed precision and learning-curve reading.
+5. Measuring Performance
+By default, the Trainer only reports "loss," which is a mathematical metric that isn't very meaningful to humans. To get useful insights, we must set an evaluation strategy and provide a compute_metrics function. This function allows the Trainer to report accuracy and F1 scores during evaluation.
+
+6. Advanced Techniques
+The chapter then revisits the entire pipeline but uses a hand-written PyTorch training loop instead of the Trainer API. It also covers extra optimization tricks, such as mixed precision training (to speed up computation) and how to read learning curves to diagnose model performance.
